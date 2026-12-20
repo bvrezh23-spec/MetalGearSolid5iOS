@@ -1,0 +1,13 @@
+{
+  "title": "Metal Gear Solid V: The Phantom Pain",
+  "title_id": "4B4E085E",
+  "version": "0.0.0.17",
+  "discs": {
+    "1": {
+      "media_id": "1395B6F2",
+      "executables": {
+        "default.xex": "8cc81ac91d64e4497f3608d61e752ad606ff9c7bb629f012752e98204b0b41ee"
+      }
+    }
+  }
+}

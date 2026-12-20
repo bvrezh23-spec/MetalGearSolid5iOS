@@ -1,0 +1,21 @@
+template_dir = "templates"
+
+[project]
+name = "mgs5"
+sdk_version = "0.13.1"
+game_root = "input"
+
+# Disc 2 (the game disc). mgo_x360.xex, Metal Gear Online, is a separate title executable and is
+# not translated.
+[entrypoint]
+file_path = "input/default.xex"
+out_directory_path = "generated/default"
+setjmp_address = 0x84037380
+longjmp_address = 0x84037060
+
+[vector_math]
+vexptefp = "exact"
+
+[functions]
+# The end of a method placed after other functions; sub_840269A0 jumps to it.
+"0x84026B20" = { size = 0x24 }
