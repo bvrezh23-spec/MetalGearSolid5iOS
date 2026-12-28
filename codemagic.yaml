@@ -1,0 +1,35 @@
+workflows:
+  mgs5-ios-check:
+    name: MGS5 iOS - Build Environment Check
+    instance_type: mac_mini_m2
+    max_build_duration: 120
+
+    environment:
+      xcode: latest
+
+    scripts:
+      - name: Check macOS and Xcode
+        script: |
+          sw_vers
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+
+      - name: Check build tools
+        script: |
+          cmake --version
+          ninja --version
+          python3 --version
+
+      - name: Inspect MGS5 project
+        script: |
+          echo "=== Project files ==="
+          find . -maxdepth 3 -type f | sort | head -300
+
+          echo "=== iOS app ==="
+          ls -la ios-app
+
+          echo "=== Build scripts ==="
+          find . -name 'CMakeLists.txt' -o -name '*.sh'
+
+    artifacts:
+      - /tmp/xcodebuild_logs/*.log
