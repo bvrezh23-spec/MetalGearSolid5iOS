@@ -1,0 +1,29 @@
+name: MGS5 iOS Build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: macos-15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check build environment
+        run: |
+          sw_vers
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+          cmake --version
+          ninja --version
+          python3 --version
+
+      - name: Inspect project
+        run: |
+          find . -maxdepth 3 -type f | sort | head -300
+          echo "=== Build scripts ==="
+          find . \( -name 'CMakeLists.txt' -o -name '*.sh' \)
