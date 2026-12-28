@@ -1,6 +1,7 @@
+
 workflows:
-  mgs5-ios-check:
-    name: MGS5 iOS - Build Environment Check
+  mgs5-ios-build:
+    name: Metal Gear Solid V - iOS IPA
     instance_type: mac_mini_m2
     max_build_duration: 120
 
@@ -8,28 +9,31 @@ workflows:
       xcode: latest
 
     scripts:
-      - name: Check macOS and Xcode
+      - name: Install build dependencies
         script: |
-          sw_vers
-          xcodebuild -version
-          xcrun --sdk iphoneos --show-sdk-version
+          brew install cmake ninja python
 
-      - name: Check build tools
+      - name: Configure iOS build
         script: |
-          cmake --version
-          ninja --version
-          python3 --version
+          cmake -S . -B build-ios \
+            -G Ninja \
+            -DCMAKE_SYSTEM_NAME=iOS \
+            -DCMAKE_OSX_ARCHITECTURES=arm64 \
+            -DCMAKE_BUILD_TYPE=Release
 
-      - name: Inspect MGS5 project
+      - name: Compile
         script: |
-          echo "=== Project files ==="
-          find . -maxdepth 3 -type f | sort | head -300
+          cmake --build build-ios --parallel 3
 
-          echo "=== iOS app ==="
-          ls -la ios-app
-
-          echo "=== Build scripts ==="
-          find . -name 'CMakeLists.txt' -o -name '*.sh'
+      - name: Package IPA
+        script: |
+          mkdir -p output/Payload
+          APP=$(find build-ios -name '*.app' -type d | head -1)
+          test -n "$APP"
+          cp -R "$APP" output/Payload/
+          cd output
+          zip -r MetalGearSolid5.ipa Payload
 
     artifacts:
+      - output/*.ipa
       - /tmp/xcodebuild_logs/*.log
